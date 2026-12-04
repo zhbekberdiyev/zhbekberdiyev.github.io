@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DB Kahoot — Host & Player</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>DB Kahoot</h1>
+    <p class="subtitle">PostgreSQL + Node.js + WebSockets</p>
+
+    <section class="card">
+      <h2>Join as Student</h2>
+      <div class="row">
+        <input id="joinPin" type="text" placeholder="6-digit PIN" maxlength="8" />
+        <input id="joinNick" type="text" placeholder="Nickname" maxlength="40" />
+        <button id="joinBtn">Join</button>
+      </div>
+      <div id="playerStatus" class="status"></div>
+      <div id="questionArea" class="hidden">
+        <h3 id="qPrompt"></h3>
+        <div id="choicesGrid" class="grid"></div>
+        <div id="answerFeedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Host Controls</h2>
+      <div class="row">
+        <select id="quizSelect"></select>
+        <button id="createSessionBtn">Create Session</button>
+        <button id="nextQuestionBtn" disabled>Next Question</button>
+      </div>
+      <div id="hostInfo" class="status"></div>
+      <h3>Live Leaderboard</h3>
+      <ol id="leaderboardList"></ol>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
